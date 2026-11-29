@@ -18,4 +18,6 @@ The examiners who join the initial pilot will continue into the second, longitud
 
 The [synthetic adapter exercise](https://github.com/freddyvelloso-ship-it/oei-reference-cases/releases/tag/v1.1.0) can be run independently. It uses invented data only. For the [eight original reference cases](https://doi.org/10.5281/zenodo.24642616), the archived release is v1.0.0. The individual field reference follows the separate calibration procedure in §3.3.3 of the protocol.
 
+The [worked guide to measuring occupational exposure in digital forensics](https://freddyvelloso-ship-it.github.io/oei-reference-cases/) connects the numerical example to the current method and protocol.
+
 **Disclosure.** Frederico Santos Veloso co-developed SUPREME and co-founded MINDS, which has a potential commercial interest in future implementations. Partnerships mentioned here identify research roles. Any future commercial arrangement is a separate matter.

@@ -2,6 +2,8 @@
 
 How can time, event count and material severity be combined when a digital forensic examiner reviews disturbing material? The Occupational Exposure Index (OEI) specifies the calculation. This repository provides eight fully synthetic test cases, the expected numerical outputs, and a Python checker for independent implementations.
 
+Read the [worked guide to measuring occupational exposure in digital forensics](https://freddyvelloso-ship-it.github.io/oei-reference-cases/) for the current method paper, field protocol and a numerical comparison.
+
 **Start with the two-window test.** Hold 120 events and their severity and media mix constant, then increase review time from 60 to 90 minutes. The provisional density term reverses the direction of the instantaneous score. The [worked example and version guide](../docs/measuring-exposure.md) gives the inputs and the weight at which the direction changes.
 
 ```sh
