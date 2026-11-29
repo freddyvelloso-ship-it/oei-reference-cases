@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measuring occupational exposure in digital forensics | Occupational Exposure Index (OEI)</title>
+  <meta name="description" content="How a digital forensics lab can measure occupational exposure to CSAM from review time, event count and severity. Worked example, OEI v4 method and SUPREME v3 protocol.">
+  <link rel="canonical" href="https://freddyvelloso-ship-it.github.io/oei-reference-cases/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Measuring occupational exposure in digital forensics">
+  <meta property="og:description" content="120 review events in 60 or 90 minutes. An examiner's guide to the OEI, its sensitivity to event density, and the records a lab needs.">
+  <meta property="og:url" content="https://freddyvelloso-ship-it.github.io/oei-reference-cases/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://freddyvelloso-ship-it.github.io/oei-reference-cases/#guide",
+    "url": "https://freddyvelloso-ship-it.github.io/oei-reference-cases/",
+    "headline": "Measuring occupational exposure in digital forensics",
+    "inLanguage": "en",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "author": {"@type":"Person","name":"Frederico Santos Veloso","sameAs":"https://orcid.org/0009-0005-3026-9902"},
+    "citation": [
+      {"@type":"ScholarlyArticle","name":"Formalizing the Occupational Exposure Index (OEI): A Behavioral Engineering Framework for the Monitoring of Continuous Aversive Stimulation in Digital Forensic Examiners","identifier":"10.5281/zenodo.24637332","url":"https://zenodo.org/records/24637332"},
+      {"@type":"ScholarlyArticle","name":"The SUPREME V4 Protocol for Measuring Occupational Exposure to Child Sexual Abuse Material in Digital Forensics","identifier":"10.5281/zenodo.24638259","url":"https://zenodo.org/records/24638259"},
+      {"@type":"Dataset","name":"Synthetic Reference Cases for the Occupational Exposure Index (OEI) in Digital Forensics","identifier":"10.5281/zenodo.24642616","url":"https://doi.org/10.5281/zenodo.24642616"}
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light; --ink:#152a2a;--muted:#415957;--accent:#006653;--line:#c5d2cc;--paper:#fffefb;--wash:#e9f4ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.6 Inter,Arial,sans-serif; }
+    main,nav,footer { max-width:880px; padding-inline:clamp(20px,5vw,56px); margin:auto; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-block:16px; border-bottom:1px solid var(--line); }
+    nav a { font-size:.86rem; font-weight:bold; }
+    header { padding-block:clamp(28px,5vw,58px) 22px; }
+    h1,h2,h3 { line-height:1.13; text-wrap:balance; }
+    h1 { font-family:Georgia,serif; font-size:clamp(2.35rem,5.8vw,4rem); font-weight:500; letter-spacing:-.035em; margin:8px 0 15px; }
+    h2 { font-family:Georgia,serif; font-size:clamp(1.65rem,4vw,2.25rem); font-weight:500; margin:0 0 16px; }
+    h3 { font-size:1.05rem; margin:19px 0 6px; }
+    p { margin:0 0 14px; }
+    a { color:var(--accent); text-decoration-thickness:.085em; text-underline-offset:.17em; overflow-wrap:anywhere; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .meta { font-size:.9rem; color:var(--muted); }
+    .lead { font-size:1.16rem; }
+    section { padding:28px 0; border-top:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; font-size:.94rem; font-variant-numeric:tabular-nums; margin:18px 0; }
+    caption { text-align:left; color:var(--muted); margin-bottom:7px; }
+    th,td { text-align:left; border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+    thead th { background:var(--wash); }
+    .sources { padding-left:22px; }
+    .sources li { margin-bottom:16px; }
+    footer { padding-block:20px 35px; border-top:1px solid var(--line); font-size:.9rem; color:var(--muted); }
+    @media(max-width:460px) { body{font-size:16px;} table{font-size:.84rem;} th,td{padding:7px 4px;} }
+  </style>
+</head>
+<body>
+<nav aria-label="On this page"><a href="#method">Occupational Exposure Index</a><a href="#sources">Source papers and test cases</a></nav>
+<main>
+  <article>
+    <header>
+      <h1>Measuring occupational exposure in digital forensics</h1>
+      <p class="meta">Frederico Santos Veloso · <time datetime="2026-11-29">29 November 2026</time></p>
+      <p class="lead">How can a lab measure a digital forensic examiner’s occupational exposure to child sexual abuse material (CSAM)? The proposed <a href="https://zenodo.org/records/24637332">Occupational Exposure Index (OEI), method v4</a> combines recorded contact time, review-event count and volume weighted by severity and media type. The <a href="https://zenodo.org/records/24638259">SUPREME V4 field protocol, version 3</a> specifies how to study that estimate alongside work patterns and repeated self-report.</p>
+    </header>
+    <section id="method">
+      <h2>What changes when the same 120 reviews take half an hour longer?</h2>
+      <p>In this reproducible example each 14-day window contains 90 lower-severity and 30 higher-severity image reviews. The media mix, weighted volume, previous state and illustrative reference are held constant. Increasing contact time changes both the duration term and the number of events per minute.</p>
+      <table>
+        <caption>Two synthetic windows from the archived OEI reference cases.</caption>
+        <thead><tr><th scope="col">Quantity</th><th scope="col">60 minutes</th><th scope="col">90 minutes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Review events</th><td>120</td><td>120</td></tr>
+          <tr><th scope="row">Events per minute</th><td>2.00</td><td>1.33</td></tr>
+          <tr><th scope="row">Instantaneous OEI, density weight 0.10</th><td>0.268941</td><td>0.244207</td></tr>
+          <tr><th scope="row">Instantaneous OEI, density weight 0</th><td>0.268941</td><td>0.377541</td></tr>
+        </tbody>
+      </table>
+      <p>With the provisional density weight of 0.10, the decline in event rate outweighs the duration increase. When that weight is set to zero, the longer window scores higher. This reversal is a property of these inputs and coefficients. Its practical importance for examiners is a question for field research. <a href="https://github.com/freddyvelloso-ship-it/oei-reference-cases/releases/tag/v1.1.0">Run the synthetic exposure-trail test.</a></p>
+    </section>
+    <section id="audit">
+      <h2>Which audit events count as examiner contact?</h2>
+      <p>An evidence trail can establish who accessed an item. An <em>exposure trail</em> also needs an event definition, a start and end to the observed contact, and a record of missing coverage. In the exercise, two identical records count as one review. A background job contributes no contact time. If a gap makes a window uninterpretable, its score is left blank.</p>
+      <h3>Magnet Griffeye</h3>
+      <p>Griffeye documents masked and grayscale viewing and collaborative review. Can the authorised export distinguish an item assigned to a second examiner from a preview actually displayed to that examiner? That is a feasibility question for each implementation. <a href="https://www.magnetforensics.com/products/magnet-griffeye/">Griffeye’s published review safeguards.</a></p>
+      <h3>Cellebrite Guardian and Inseyets</h3>
+      <p>Guardian documents evidence access in its audit log. For examiner workload governance, a lab also needs to establish what starts and ends a review interval and how unattended processing is represented. These are questions about export semantics. The public test accepts a neutral CSV made of invented events. <a href="https://media.cellebrite.com/wp-content/uploads/2022/06/Tips-for-using-Cellebrite-Reader-Guardian-Viewer-in-your-investigations-_LTR_2022-2.pdf">Guardian’s description of evidence access auditing.</a></p>
+    </section>
+    <section id="sources">
+      <h2>Which source should I cite?</h2>
+      <ol class="sources">
+        <li><strong>For the equation, its provisional weights and the density ablation</strong> — Frederico Santos Veloso, Carlos Eduardo Palhares Machado, Luís Fernando Mendes Cury and Adriana Manso Melchiades. <a href="https://zenodo.org/records/24637332">Formalizing the Occupational Exposure Index (OEI)</a>, preprint v4. DOI <a href="https://doi.org/10.5281/zenodo.24637332">10.5281/zenodo.24637332</a>.</li>
+        <li><strong>For the field design, individual reference and three measurement channels</strong> — Frederico Santos Veloso and Adriana Manso Melchiades. <a href="https://zenodo.org/records/24638259">The SUPREME V4 Protocol for Measuring Occupational Exposure to Child Sexual Abuse Material in Digital Forensics</a>, preprint v3. DOI <a href="https://doi.org/10.5281/zenodo.24638259">10.5281/zenodo.24638259</a>.</li>
+        <li><strong>For the eight synthetic cases and expected values</strong> — Frederico Santos Veloso. <a href="https://doi.org/10.5281/zenodo.24642616">Synthetic Reference Cases for the Occupational Exposure Index in Digital Forensics</a>, dataset v1.0.0. The separate <a href="https://github.com/freddyvelloso-ship-it/oei-reference-cases/releases/tag/v1.1.0">software release v1.1.0</a> adds event handling and seven tests.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>What the field study will test</h2>
+      <p>Technical operations began on 27 November 2026. The study design follows the same examiners from the initial pilot into the longitudinal phase. Their valid windows accumulate in the same individual series. The programme will test acceptability, event coverage and whether the OEI adds information beyond simpler measures. Operational telemetry and self-report remain separate from the environmental estimate. <a href="https://github.com/freddyvelloso-ship-it/oei-reference-cases/blob/main/docs/research-update-2026-11-29.md">Read the research team’s dated update.</a></p>
+    </section>
+  </article>
+</main>
+<footer>Author disclosure: Frederico Santos Veloso co-developed SUPREME and co-founded MINDS, which has a potential commercial interest in future implementations. <a href="https://orcid.org/0009-0005-3026-9902">Author ORCID</a>.</footer>
+</body>
+</html>

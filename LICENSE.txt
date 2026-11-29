@@ -1,9 +1,0 @@
-Synthetic Reference Cases for the Occupational Exposure Index (OEI) in Digital Forensics
-Frederico Santos Veloso, 2026. Version 1.0.0.
-
-All original files in this dataset, including the independent checker and offline comparison page, are licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
-
-License and legal code: https://creativecommons.org/licenses/by/4.0/
-Dataset DOI: https://doi.org/10.5281/zenodo.24642616
-
-The two referenced manuscripts and their associated systems retain their respective terms. No third-party code or original simulator files are included.
