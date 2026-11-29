@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "reference_kind": "Illustrative fixed summary, supplied to exercise a single 14-day update",
+  "mean_minutes": 60,
+  "sd_minutes": 30,
+  "mean_events": 120,
+  "sd_events": 30,
+  "mean_log_volume": 5.484796933490655,
+  "sd_log_volume": 0.5,
+  "mean_events_per_minute": 2,
+  "sd_events_per_minute": 0.5,
+  "notes": "Mean log-volume is ln(241), rounded to double precision. Duration and density use minutes consistently. Each case starts from its own stated previous_oei."
+}

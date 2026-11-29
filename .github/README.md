@@ -1,0 +1,17 @@
+# Measuring occupational exposure in digital forensics
+
+How can time, event count and material severity be combined when a digital forensic examiner reviews disturbing material? The Occupational Exposure Index (OEI) specifies the calculation. This repository provides eight fully synthetic test cases, the expected numerical outputs, and a Python checker for independent implementations.
+
+**Start with the two-window test.** Hold 120 events and their severity and media mix constant, then increase review time from 60 to 90 minutes. The provisional density term reverses the direction of the instantaneous score. The [worked example and version guide](../docs/measuring-exposure.md) gives the inputs and the weight at which the direction changes.
+
+```sh
+python3 verify.py
+```
+
+To compare another implementation, run `python3 verify.py your-results.csv`. Each discrepancy identifies a case, quantity and expected value. Include those values when opening a reproducibility issue. To try the comparison offline in a browser, open `compare.html` from the dataset.
+
+**Citable sources**
+
+- [Mathematical definition · Formalizing the Occupational Exposure Index, v4](https://doi.org/10.5281/zenodo.24637332)
+- [Study design · The SUPREME V4 Protocol, v3](https://doi.org/10.5281/zenodo.24638259)
+- [Reference cases, software, file hashes and license · Zenodo release 1.0.0](https://doi.org/10.5281/zenodo.24642616)

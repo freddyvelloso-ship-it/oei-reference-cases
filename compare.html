@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OEI · Casos sintéticos de referência / Synthetic reference cases</title>
+<meta name="description" content="Compare an independent implementation of the Occupational Exposure Index against synthetic reference windows for digital forensics.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://doi.org/10.5281/zenodo.24642616", "name": "Synthetic Reference Cases for the Occupational Exposure Index (OEI) in Digital Forensics", "alternateName": "Casos sintéticos de referência para o Índice de Exposição Ocupacional (OEI) na perícia digital", "description": "Eight independent synthetic 14-day aggregate windows and expected values for the Occupational Exposure Index. Paired cases test the response to duration with and without density adjustment, category weights, response-channel invariance, temporal memory and clipping.", "creator": {"@type": "Person", "name": "Frederico Santos Veloso", "familyName": "Veloso", "givenName": "Frederico Santos", "@id": "https://orcid.org/0009-0005-3026-9902"}, "datePublished": "2026-11-29", "version": "1.0.0", "license": "https://creativecommons.org/licenses/by/4.0/", "inLanguage": ["en", "pt-BR"], "citation": ["https://doi.org/10.5281/zenodo.24637332", "https://doi.org/10.5281/zenodo.24638259"], "identifier": "10.5281/zenodo.24642616", "isAccessibleForFree": true, "measurementTechnique": "Deterministic single-step arithmetic under fixed synthetic standardization moments", "variableMeasured": ["duration of contact in minutes", "number of events", "weighted volume", "temporal density", "instantaneous index", "exponentially smoothed environmental index"]}</script>
+<style>
+:root{color-scheme:light;--ink:#162c35;--muted:#445f65;--line:#c5d2d1;--paper:#f8f8f2;--teal:#00665a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 54px}header{border-bottom:3px solid var(--teal);padding-bottom:1.3rem}
+h1,h2{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.025em}h1{font-size:clamp(2rem,5vw,3.6rem);margin:.35rem 0 .7rem}h2{font-size:1.55rem;margin:1.8rem 0 .65rem}
+p{margin:.5rem 0 1rem}.source,.note{font-size:.92rem;color:var(--muted)}a{color:#00554c;text-underline-offset:.15em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:600;padding-bottom:.4rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--line)}th{font-size:.93rem}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{display:block;font-weight:600}
+select,input,textarea,button{font:inherit}select,input,textarea{display:block;width:100%;border:1px solid #819a99;border-radius:4px;padding:.55rem;background:#fff;color:var(--ink);margin-top:.25rem}
+button{background:var(--teal);color:#fff;border:0;border-radius:4px;padding:.6rem 1rem;cursor:pointer;margin:.65rem .3rem .4rem 0}button:disabled{background:#dde4df;color:#55665f;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b96d00;outline-offset:2px}
+output{display:block;font-weight:650;color:#00483e}textarea{font:14px/1.5 ui-monospace,monospace;min-height:8rem}.refs{padding-left:1.25rem}details{border-top:1px solid var(--line);padding:1rem 0;margin-top:.8rem}summary{cursor:pointer;font-weight:650}.numbers{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<header><p class="source">OEI · v1.0.0 · Frederico Santos Veloso</p><h1>Conferir o cálculo do índice de exposição ocupacional</h1>
+<p>Dois períodos com 120 eventos e o mesmo volume ponderado podem produzir índices diferentes. Estes casos sintéticos permitem isolar o papel do tempo e da densidade na equação.</p>
+<a href="https://doi.org/10.5281/zenodo.24642616">Dataset · DOI 10.5281/zenodo.24642616</a></header>
+<section><h2>O que muda em 30 minutos?</h2>
+<p>Em cada linha, 90 eventos são imagens da classe alfa e 30 da classe beta. O volume ponderado é 240 e o OEI anterior é 0,30. A última coluna desativa o ajuste de densidade.</p>
+<div class="scroll"><table><caption>Mesma composição de eventos em uma janela de 14 dias</caption><thead><tr><th>Tempo de contato</th><th>Eventos/min</th><th>OEI instantâneo</th><th>Sem ajuste</th></tr></thead><tbody>
+<tr><td>60 min</td><td>2,0000</td><td>0,268941</td><td>0,268941</td></tr><tr><td>90 min</td><td>1,3333</td><td>0,244207</td><td>0,377541</td></tr></tbody></table></div>
+<p class="note">O efeito já está descrito no artigo do OEI. Estes valores provêm de novos exemplos aritméticos com uma referência sintética fixa.</p></section>
+<section><h2>Comparar uma implementação</h2>
+<form id="check"><div class="inputs"><label for="case">Caso<select id="case"><option value="base_60">Referência · 60 minutos</option><option value="duration_90">Duração · 90 minutos</option><option value="severity_mix">Composição por severidade</option><option value="media_mix">Composição por mídia</option><option value="response_only">Controles de resposta</option><option value="history_only">Memória temporal</option><option value="upper_bound">Limite superior</option><option value="lower_bound">Limite inferior</option></select></label>
+<label for="quantity">Saída<select id="quantity"><option value="instant">OEI instantâneo</option><option value="smoothed">OEI final suavizado</option><option value="instant_no_density">Instantâneo sem densidade</option><option value="smoothed_no_density">Final sem densidade</option></select></label></div>
+<p class="note numbers" id="explanation"></p>
+<label for="measured">Resultado da sua implementação</label><input id="measured" inputmode="decimal" type="text" placeholder="0,244207335465" autocomplete="off" required>
+<p class="note">Use pelo menos 10 casas decimais. A tolerância absoluta é 0,000000001.</p>
+<button type="submit">Comparar</button><output id="status" aria-live="polite"></output></form>
+<div id="receiptBox" hidden><label for="receipt">Registro da comparação / Reproduction record</label><textarea id="receipt" readonly></textarea><button type="button" id="download">Baixar registro .txt</button></div></section>
+<details lang="en"><summary>Instructions in English</summary><p>Select a case and quantity, enter your own result and choose “Comparar”. The form accepts either decimal separator. Download the plain-text record to share an agreement or discrepancy. It includes the dataset DOI, release, case, expected result, observed result and absolute error. All comparisons run locally in your browser. Each row is an independent synthetic window.</p><p>For an automated comparison of all eight cases, use the Python checker included in the dataset. The inputs and expected outputs are also available as CSV.</p></details>
+<section><h2>Fontes do método</h2><ul class="refs"><li>Veloso, Machado, Cury e Melchiades. <a href="https://doi.org/10.5281/zenodo.24637332">Formalizing the Occupational Exposure Index · v4, seções 2.1–2.7</a>.</li><li>Veloso e Melchiades. <a href="https://doi.org/10.5281/zenodo.24638259">The SUPREME V4 Protocol · v3, seção 3.3</a>.</li></ul></section>
+<p class="source">Dados e verificador sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</main><script type="application/json" id="fixtures">{"base_60": {"values": {"case_id": "base_60", "events": "120.000000000000", "volume": "240.000000000000", "density": "2.000000000000", "density_z_clipped": "0.000000000000", "linear": "0.000000000000", "saturated": "0.268941421370", "instant": "0.268941421370", "smoothed": "0.296894142137", "instant_no_density": "0.268941421370", "smoothed_no_density": "0.296894142137"}, "description": "120 eventos em 60 minutos, 90 imagens alfa e 30 imagens beta."}, "duration_90": {"values": {"case_id": "duration_90", "events": "120.000000000000", "volume": "240.000000000000", "density": "1.333333333333", "density_z_clipped": "-1.333333333333", "linear": "0.500000000000", "saturated": "0.377540668798", "instant": "0.244207335465", "smoothed": "0.294420733546", "instant_no_density": "0.377540668798", "smoothed_no_density": "0.307754066880"}, "description": "Apenas o tempo de contato aumenta para 90 minutos. Os eventos e o volume se mantêm."}, "severity_mix": {"values": {"case_id": "severity_mix", "events": "120.000000000000", "volume": "360.000000000000", "density": "2.000000000000", "density_z_clipped": "0.000000000000", "linear": "0.161632409937", "saturated": "0.301878699742", "instant": "0.301878699742", "smoothed": "0.300187869974", "instant_no_density": "0.301878699742", "smoothed_no_density": "0.300187869974"}, "description": "Dos 120 eventos, 60 são imagens alfa e 60 são imagens beta."}, "media_mix": {"values": {"case_id": "media_mix", "events": "120.000000000000", "volume": "315.000000000000", "density": "2.000000000000", "density_z_clipped": "0.000000000000", "linear": "0.108378112039", "saturated": "0.290775240124", "instant": "0.290775240124", "smoothed": "0.299077524012", "instant_no_density": "0.290775240124", "smoothed_no_density": "0.299077524012"}, "description": "Os 30 eventos beta passam de imagem a vídeo."}, "response_only": {"values": {"case_id": "response_only", "events": "120.000000000000", "volume": "240.000000000000", "density": "2.000000000000", "density_z_clipped": "0.000000000000", "linear": "0.000000000000", "saturated": "0.268941421370", "instant": "0.268941421370", "smoothed": "0.296894142137", "instant_no_density": "0.268941421370", "smoothed_no_density": "0.296894142137"}, "description": "Mudam apenas as interrupções e a resposta ordinal sintética."}, "history_only": {"values": {"case_id": "history_only", "events": "120.000000000000", "volume": "240.000000000000", "density": "2.000000000000", "density_z_clipped": "0.000000000000", "linear": "0.000000000000", "saturated": "0.268941421370", "instant": "0.268941421370", "smoothed": "0.746894142137", "instant_no_density": "0.268941421370", "smoothed_no_density": "0.746894142137"}, "description": "Apenas o OEI prévio muda de 0,30 para 0,80."}, "upper_bound": {"values": {"case_id": "upper_bound", "events": "360.000000000000", "volume": "2700.000000000000", "density": "6.000000000000", "density_z_clipped": "3.000000000000", "linear": "3.366632168121", "saturated": "0.914247193124", "instant": "1.000000000000", "smoothed": "0.370000000000", "instant_no_density": "0.914247193124", "smoothed_no_density": "0.361424719312"}, "description": "360 eventos de vídeo beta em 60 minutos ativam a truncagem da densidade e o limite superior."}, "lower_bound": {"values": {"case_id": "lower_bound", "events": "17.000000000000", "volume": "8.500000000000", "density": "0.283333333333", "density_z_clipped": "-3.000000000000", "linear": "-2.323402053954", "saturated": "0.034777028869", "instant": "0.000000000000", "smoothed": "0.270000000000", "instant_no_density": "0.034777028869", "smoothed_no_density": "0.273477702887"}, "description": "17 eventos de prévia alfa em 60 minutos ativam a truncagem da densidade e o limite inferior."}}</script>
+<script>
+const fixtures = JSON.parse(document.getElementById('fixtures').textContent);
+const pick = document.getElementById('case');
+const quantity = document.getElementById('quantity');
+const measured = document.getElementById('measured');
+const statusOut = document.getElementById('status');
+const box = document.getElementById('receiptBox');
+const receipt = document.getElementById('receipt');
+function resetResult() {
+  const fixture = fixtures[pick.value];
+  document.getElementById('explanation').textContent = fixture.description + ' Valor de referência: ' + fixture.values[quantity.value] + '.';
+  measured.value = '';
+  statusOut.textContent = '';
+  receipt.value = '';
+  box.hidden = true;
+}
+function restoreCase() {
+  const key = location.hash.slice(1);
+  if (Object.prototype.hasOwnProperty.call(fixtures, key)) pick.value = key;
+  resetResult();
+}
+const tolerance = 1e-9;
+const requested = location.hash.slice(1);
+if (Object.hasOwn(fixtures, requested)) pick.value = requested;
+function resetResult() {
+  const item = fixtures[pick.value];
+  const expected = item.values[quantity.value];
+  document.getElementById('explanation').textContent = item.description + ' Valor de referência: ' + expected.replace('.', ',') + '.';
+  measured.value = '';
+  statusOut.textContent = '';
+  box.hidden = true;
+}
+pick.addEventListener('change', () => {location.hash = pick.value; resetResult();});
+quantity.addEventListener('change', resetResult);
+measured.addEventListener('input', () => {statusOut.textContent = ''; box.hidden = true;});
+document.getElementById('check').addEventListener('submit', event => {
+  event.preventDefault();
+  const input = measured.value.trim().replace(',', '.');
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(input) || !Number.isFinite(Number(input))) {
+    statusOut.textContent = 'Informe um número decimal finito.';
+    box.hidden = true;
+    return;
+  }
+  const expected = fixtures[pick.value].values[quantity.value];
+  const error = Math.abs(Number(input) - Number(expected));
+  const agrees = error <= tolerance;
+  statusOut.textContent = agrees ? 'Coincide dentro da tolerância.' : 'Divergência encontrada.';
+  receipt.value = ['OEI synthetic reference cases | v1.0.0',
+    'Dataset: https://doi.org/10.5281/zenodo.24642616', 'Method: https://doi.org/10.5281/zenodo.24637332',
+    'Case: ' + pick.value, 'Quantity: ' + quantity.value, 'Observed: ' + input, 'Expected: ' + expected,
+    'Absolute error: ' + error.toExponential(6), 'Tolerance: 1e-9', 'Result: ' + (agrees ? 'MATCH' : 'MISMATCH')].join('\n');
+  box.hidden = false;
+});
+document.getElementById('download').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([receipt.value + '\n'], {type:'text/plain;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = 'OEI-' + pick.value + '-' + quantity.value + '.txt';
+  a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+window.addEventListener('hashchange', restoreCase);
+restoreCase();
+</script></body></html>

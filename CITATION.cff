@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "When reporting results from these reference cases, cite the dataset and identify the release and case used."
+type: dataset
+title: "Synthetic Reference Cases for the Occupational Exposure Index (OEI) in Digital Forensics"
+version: 1.0.0
+date-released: 2026-11-29
+doi: 10.5281/zenodo.24642616
+license: CC-BY-4.0
+authors:
+  - family-names: Veloso
+    given-names: Frederico Santos
+    orcid: "https://orcid.org/0009-0005-3026-9902"

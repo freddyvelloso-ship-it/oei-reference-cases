@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://doi.org/10.5281/zenodo.24642616",
+  "name": "Synthetic Reference Cases for the Occupational Exposure Index (OEI) in Digital Forensics",
+  "alternateName": "Casos sintéticos de referência para o Índice de Exposição Ocupacional (OEI) na perícia digital",
+  "description": "Eight independent synthetic 14-day aggregate windows and expected values for the Occupational Exposure Index. Paired cases test the response to duration with and without density adjustment, category weights, response-channel invariance, temporal memory and clipping.",
+  "creator": {"@type":"Person","name":"Frederico Santos Veloso","familyName":"Veloso","givenName":"Frederico Santos","@id":"https://orcid.org/0009-0005-3026-9902"},
+  "datePublished": "2026-11-29",
+  "version": "1.0.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "inLanguage": ["en", "pt-BR"],
+  "citation": ["https://doi.org/10.5281/zenodo.24637332","https://doi.org/10.5281/zenodo.24638259"],
+  "identifier": "10.5281/zenodo.24642616",
+  "isAccessibleForFree": true,
+  "measurementTechnique": "Deterministic single-step arithmetic under fixed synthetic standardization moments",
+  "variableMeasured": ["duration of contact in minutes","number of events","weighted volume","temporal density","instantaneous index","exponentially smoothed environmental index"]
+}
