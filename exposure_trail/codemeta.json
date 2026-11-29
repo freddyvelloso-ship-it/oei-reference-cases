@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Synthetic Exposure Trail CLI for the Occupational Exposure Index",
+  "description": "Python reference exercise for reconstructing review intervals in digital forensics from invented records with explicit provenance and coverage.",
+  "softwareVersion": "1.1.0",
+  "applicationCategory": "Research software",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.8 or later",
+  "codeRepository": "https://github.com/freddyvelloso-ship-it/oei-reference-cases",
+  "license": "https://opensource.org/license/mit",
+  "citation": [
+    "https://doi.org/10.5281/zenodo.24637332",
+    "https://doi.org/10.5281/zenodo.24638259",
+    "https://doi.org/10.5281/zenodo.24642616"
+  ],
+  "keywords": ["occupational exposure", "digital forensic examiners", "Occupational Exposure Index", "synthetic audit events", "event provenance", "behavioral metrology"]
+}

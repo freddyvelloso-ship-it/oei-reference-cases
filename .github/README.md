@@ -10,6 +10,10 @@ python3 verify.py
 
 To compare another implementation, run `python3 verify.py your-results.csv`. Each discrepancy identifies a case, quantity and expected value. Include those values when opening a reproducibility issue. To try the comparison offline in a browser, open `compare.html` from the dataset.
 
+**From an evidence trail to an exposure trail.** An audit entry for a background job or an access grant can resemble a review event. A four-window [synthetic adapter exercise](../exposure_trail/README.md) shows which observations support contact-time estimates, when a window must remain unscored, and how a gap affects the next smoothed value. Run `python3 -m exposure_trail` from the repository root. See the [questions for platform maintainers](../docs/exposure-trail.md) for the event semantics a lab would have to verify.
+
+The original eight-case dataset is archived as v1.0.0. Its fixed reference and expected values are reproduced independently of the event exercise.
+
 **Citable sources**
 
 - [Mathematical definition · Formalizing the Occupational Exposure Index, v4](https://doi.org/10.5281/zenodo.24637332)
