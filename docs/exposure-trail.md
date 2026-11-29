@@ -18,4 +18,6 @@ Use the [CLI and seven contract tests](../exposure_trail/README.md). In the [eig
 
 Under [SUPREME v3, §3.3.3](https://doi.org/10.5281/zenodo.24638259), an eight-week field pilot yields at most four complete 14-day windows per enrolled examiner. A candidate reference can be initialized if the data qualify. Freezing requires at least six valid windows and two successive stable updates. For the formula and its ablations see the [OEI v4](https://doi.org/10.5281/zenodo.24637332). A numerical pass is evidence about implementation. Estimating the effect of real work on a person requires independent observations.
 
+The research team plans to follow the initial examiners into the second, longitudinal phase. Their valid windows accumulate in the same individual series across phases until the stability criteria are met. See the [dated research update](research-update-2026-11-29.md).
+
 To report a disagreement, identify the release, the invented rows, the observed and expected output, and the event definition that explains the discrepancy. This can be reproduced without site records. This guide is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

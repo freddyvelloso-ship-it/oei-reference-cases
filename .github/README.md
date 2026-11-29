@@ -14,6 +14,8 @@ To compare another implementation, run `python3 verify.py your-results.csv`. Eac
 
 The original eight-case dataset is archived as v1.0.0. Its fixed reference and expected values are reproduced independently of the event exercise.
 
+The [research team's November 2026 update](../docs/research-update-2026-11-29.md) records the start of technical operation and identifies the field questions, review registration and conference work.
+
 **Citable sources**
 
 - [Mathematical definition · Formalizing the Occupational Exposure Index, v4](https://doi.org/10.5281/zenodo.24637332)
