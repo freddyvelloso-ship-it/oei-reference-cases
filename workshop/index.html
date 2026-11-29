@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a longer digital forensic review score lower? | OEI workshop</title>
+<meta name="description" content="Reproduce an Occupational Exposure Index sensitivity test using 120 synthetic review events. Change one coefficient and compare 60 and 90 minutes of recorded contact.">
+<link rel="canonical" href="https://freddyvelloso-ship-it.github.io/oei-reference-cases/workshop/">
+<style>
+*{box-sizing:border-box}html{color:#142c2b;background:#fcfcf8;font:17px/1.55 Inter,Arial,sans-serif}body{margin:0}main,footer{max-width:860px;margin:auto;padding:24px clamp(22px,6vw,62px)}header{padding:24px 0 12px}h1,h2{line-height:1.13;text-wrap:balance;font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(2.1rem,5vw,3.5rem);margin:12px 0}h2{font-size:1.55rem;margin:26px 0 8px}p{margin:0 0 14px}a{color:#006251;text-underline-offset:3px}a:focus-visible,input:focus-visible{outline:3px solid #925900;outline-offset:4px}.byline,footer{font-size:.9rem;color:#435959}section{border-top:1px solid #c8d1cb;padding:16px 0}.control{background:#e9f3ee;padding:18px 20px;border-radius:4px}label{display:block;font-weight:bold}input[type=range]{width:min(100%,400px);accent-color:#156651}table{border-collapse:collapse;margin:16px 0 12px;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px;border-bottom:1px solid #bacac3}thead th{background:#edf1ea}strong,output{font-variant-numeric:tabular-nums}code{white-space:pre-wrap}footer{border-top:1px solid #c8d1cb}ul{padding-left:20px}li{margin-bottom:5px}
+@media print{html{color:#111;background:#fff;font-size:11pt}main,footer{padding:6px}header{padding:8px 0}.control input{display:none}a{color:#123e34}h1{font-size:24pt}table,section{break-inside:avoid}}
+</style></head><body><main>
+<a href="../">Occupational exposure in digital forensics</a>
+<header><h1>When does a longer review score lower?</h1>
+<p>Both windows contain 120 review events. One lasts 60 minutes, the other 90. Predict which will have the higher instantaneous Occupational Exposure Index, then move the density weight.</p>
+<p class="byline">Frederico Santos Veloso · Worked exercise for forensic labs · 29 November 2026</p></header>
+<section aria-labelledby="model"><h2 id="model">Try the two windows</h2>
+<p>Each window contains 90 lower-severity and 30 higher-severity image reviews. Both use the same illustrative reference. Event density falls from 2 to 1.33 events per minute in the longer window.</p>
+<div class="control"><label for="weight">Weight on standardized event density</label><input id="weight" type="range" min="0" max="0.15" step="0.001" value="0.10" aria-describedby="weight-value"><output id="weight-value" for="weight">0.100</output>
+<table><thead><tr><th scope="col">Synthetic review window</th><th scope="col">Instantaneous OEI</th></tr></thead><tbody>
+<tr><th scope="row">60 minutes</th><td id="short">0.268941</td></tr><tr><th scope="row">90 minutes</th><td id="long">0.244207</td></tr></tbody></table>
+<p id="direction" aria-live="polite">At this weight, the 60-minute window scores higher.</p></div>
+<noscript><p>The interactive control uses JavaScript. The numerical comparison below works without it.</p></noscript>
+<p>At weight 0, the 90-minute window scores 0.377541. At 0.10 it scores 0.244207. The 60-minute score stays at 0.268941. The ordering flips near weight 0.081449. That crossover is specific to this pair and this illustrative reference.</p></section>
+<section><h2>Which audit event would change your answer?</h2>
+<p>A file is assigned to a second examiner. A thumbnail is rendered by a background job. A display record is replayed after reconnect. Which events establish that a person actually had the opportunity to view anything? In the accompanying neutral adapter, assignment alone establishes no observed contact, background processing adds no contact time, exact replays are collapsed, and unknown coverage leaves the window unscored. Each product's export needs its own documented mapping.</p>
+<p>For a lab exercise, have one person describe the expected count, duration and coverage before a second runs the test on invented events. Record the first case that diverges and the product version. A field association with later self-report is a separate study question.</p></section>
+<section><h2>Reproduce and cite</h2>
+<ul><li><a href="https://zenodo.org/records/24637332">OEI v4, the equation and its coefficients</a></li><li><a href="https://zenodo.org/records/24638259">SUPREME V4 protocol v3, the field design</a></li><li><a href="https://doi.org/10.5281/zenodo.24642616">Original eight-case dataset</a> · compare <code>base_60</code> and <code>duration_90</code>.</li><li><a href="https://github.com/freddyvelloso-ship-it/oei-reference-cases/releases/tag/v1.1.0">Download the event adapter</a> and run <code>python3 verify.py</code> followed by <code>python3 -m exposure_trail</code>.</li>
+<li><a href="https://github.com/freddyvelloso-ship-it/oei-reference-cases/blob/main/docs/testing-the-exposure-measure.md">Proposed tests of validity and comparability</a></li></ul></section>
+</main><footer>The author co-developed SUPREME and co-founded MINDS, which has a potential commercial interest in future implementations. All records in this exercise are synthetic.</footer>
+<script>
+const weightControl = document.getElementById('weight');
+const weightValue = document.getElementById('weight-value');
+const shortResult = document.getElementById('short');
+const longResult = document.getElementById('long');
+const direction = document.getElementById('direction');
+const shortBase = 1 / (1 + Math.exp(1));
+const longBase = 1 / (1 + Math.exp(0.5));
+function renderComparison() {
+  const weight = Number(weightControl.value);
+  const longScore = Math.max(0, Math.min(1, longBase - (4 / 3) * weight));
+  weightValue.textContent = weight.toFixed(3);
+  shortResult.textContent = shortBase.toFixed(6);
+  longResult.textContent = longScore.toFixed(6);
+  const higher = longScore > shortBase ? '90-minute' : '60-minute';
+  direction.textContent = Math.abs(longScore - shortBase) < 1e-9
+    ? 'At this weight, the scores are equal.'
+    : 'At this weight, the ' + higher + ' window scores higher.';
+}
+weightControl.addEventListener('input', renderComparison);
+renderComparison();
+</script></body></html>
