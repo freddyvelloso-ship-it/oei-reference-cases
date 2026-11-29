@@ -20,6 +20,8 @@ The original eight-case dataset is archived as v1.0.0. Its fixed reference and e
 
 The [research team's November 2026 update](../docs/research-update-2026-11-29.md) records the start of technical operation and identifies the field questions, review registration and conference work.
 
+Read or contribute a synthetic counterexample in the [shared-review event discussion](https://github.com/freddyvelloso-ship-it/oei-reference-cases/issues/1). The open question is whether an assignment can be distinguished from an actual display using an authorised export.
+
 **Citable sources**
 
 - [Mathematical definition · Formalizing the Occupational Exposure Index, v4](https://doi.org/10.5281/zenodo.24637332)
