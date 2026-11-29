@@ -4,6 +4,8 @@ How can time, event count and material severity be combined when a digital foren
 
 Read the [worked guide to measuring occupational exposure in digital forensics](https://freddyvelloso-ship-it.github.io/oei-reference-cases/) for the current method paper, field protocol and a numerical comparison.
 
+For a lab journal club or methods class, [move the density coefficient in the live exercise](https://freddyvelloso-ship-it.github.io/oei-reference-cases/workshop/) and compare the proposed [tests of validity across workflows](../docs/testing-the-exposure-measure.md).
+
 **Start with the two-window test.** Hold 120 events and their severity and media mix constant, then increase review time from 60 to 90 minutes. The provisional density term reverses the direction of the instantaneous score. The [worked example and version guide](../docs/measuring-exposure.md) gives the inputs and the weight at which the direction changes.
 
 ```sh
